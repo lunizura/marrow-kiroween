@@ -67,6 +67,8 @@ export function useMarrowRuntime(manifest: AppManifest) {
   const storeRef = useRef<ReturnType<typeof createMarrowStore> | null>(null);
   const syncRef = useRef<ReturnType<typeof createSyncBridge> | null>(null);
   const sessionTokenRef = useRef<number>(0);
+  const thinkingRef = useRef<boolean>(false);
+  const lastAskSigRef = useRef<{ sig: string; at: number }>({ sig: '', at: 0 });
 
   const [state, setState] = useState<RoomState>(() => ({
     roomId,
@@ -150,6 +152,7 @@ export function useMarrowRuntime(manifest: AppManifest) {
       const store = storeRef.current;
       if (!store) return;
       const activeToken = sessionTokenRef.current;
+      thinkingRef.current = true;
       setIsAgentThinking(true);
       try {
         const result = await runAgentTurn(manifest, store.getState(), trigger, context, {
@@ -182,7 +185,10 @@ export function useMarrowRuntime(manifest: AppManifest) {
           });
         }
       } finally {
-        if (sessionTokenRef.current === activeToken) setIsAgentThinking(false);
+        if (sessionTokenRef.current === activeToken) {
+          thinkingRef.current = false;
+          setIsAgentThinking(false);
+        }
       }
     },
     [manifest, apiKey]
@@ -241,9 +247,13 @@ export function useMarrowRuntime(manifest: AppManifest) {
   const askAgentAboutEntity = useCallback(
     (entity: MarrowEntity) => {
       const store = storeRef.current;
-      if (!store) return;
-      const prompt = `Analyze "${entity.title}"`;
-      store.dispatch({ id: makeId('evt'), ts: Date.now(), actor: peerName, type: 'USER_ASK', payload: { text: prompt } });
+      if (!store || thinkingRef.current) return;
+      const sig = `entity:${entity.id}`;
+      const now = Date.now();
+      if (lastAskSigRef.current.sig === sig && now - lastAskSigRef.current.at < 1500) return;
+      lastAskSigRef.current = { sig, at: now };
+      const prompt = `Analyze ${entity.title}`;
+      store.dispatch({ id: makeId('evt'), ts: now, actor: peerName, type: 'USER_ASK', payload: { text: prompt } });
       void triggerAgent('manual_ask', { prompt, entity }, true);
     },
     [peerName, triggerAgent]
@@ -253,8 +263,12 @@ export function useMarrowRuntime(manifest: AppManifest) {
     (prompt: string) => {
       const store = storeRef.current;
       const clean = prompt.trim();
-      if (!store || !clean) return;
-      store.dispatch({ id: makeId('evt'), ts: Date.now(), actor: peerName, type: 'USER_ASK', payload: { text: clean } });
+      if (!store || !clean || thinkingRef.current) return;
+      const sig = `prompt:${clean}`;
+      const now = Date.now();
+      if (lastAskSigRef.current.sig === sig && now - lastAskSigRef.current.at < 1500) return;
+      lastAskSigRef.current = { sig, at: now };
+      store.dispatch({ id: makeId('evt'), ts: now, actor: peerName, type: 'USER_ASK', payload: { text: clean } });
       void triggerAgent('manual_ask', { prompt: clean });
     },
     [peerName, triggerAgent]

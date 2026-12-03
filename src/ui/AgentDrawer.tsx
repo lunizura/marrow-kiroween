@@ -31,6 +31,10 @@ const STARTER_PROMPTS: Record<string, string[]> = {
   ],
 };
 
+function articleFor(word: string): string {
+  return /^[aeiou]/i.test(word.trim()) ? `an ${word}` : `a ${word}`;
+}
+
 export function AgentDrawer({
   manifest,
   state,
@@ -61,7 +65,7 @@ export function AgentDrawer({
     <aside
       data-xray-tag="CORE: AgentRuntime · Durable Memory"
       aria-label={`${manifest.agent.name} Agent Panel`}
-      className={`${openOnMobile ? 'flex' : 'hidden'} w-full shrink-0 flex-col border-l lg:flex lg:w-[360px] xl:w-[390px]`}
+      className={`${openOnMobile ? 'flex' : 'hidden'} w-full shrink-0 flex-col border-l lg:flex lg:w-[310px] xl:w-[330px]`}
       style={{
         backgroundColor: 'var(--bg-surface)',
         borderColor: 'var(--border-subtle)',
@@ -167,7 +171,7 @@ export function AgentDrawer({
           <div className="flex-1 space-y-2.5 overflow-y-auto p-3.5" style={{ maxHeight: 'calc(100vh - 360px)' }}>
             {state.agentMessages.length === 0 ? (
               <div className="rounded-xl border border-dashed p-4 text-xs leading-relaxed" style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-muted)' }}>
-                {manifest.agent.name} is observing <span className="font-mono" style={{ color: 'var(--text-primary)' }}>#{state.roomId}</span>. Create or move a {manifest.entityNoun.toLowerCase()}, or pick a prompt below.
+                {manifest.agent.name} is observing <span className="font-mono" style={{ color: 'var(--text-primary)' }}>#{state.roomId}</span>. Create or move {articleFor(manifest.entityNoun.toLowerCase())}, or pick a prompt below.
               </div>
             ) : (
               state.agentMessages.map((msg) => (

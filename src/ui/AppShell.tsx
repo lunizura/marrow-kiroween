@@ -108,28 +108,42 @@ export function AppShell({
             </div>
           </div>
 
-          <nav aria-label="Worlds" className="flex flex-wrap items-center gap-1.5">
-            {manifests.map((m) => {
-              const active = m.id === activeManifest.id;
-              return (
-                <button
-                  key={m.id}
-                  type="button"
-                  onClick={() => onSelectManifest(m.id)}
-                  aria-current={active ? 'page' : undefined}
-                  className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors"
-                  style={{
-                    backgroundColor: active ? 'var(--accent-primary)' : 'var(--bg-elevated)',
-                    borderColor: active ? 'var(--accent-primary)' : 'var(--border-subtle)',
-                    color: active ? '#070b0a' : 'var(--text-primary)',
-                  }}
-                >
-                  <span aria-hidden="true">{m.agent.avatarGlyph}</span>
-                  <span>{m.name}</span>
-                </button>
-              );
-            })}
-          </nav>
+          {isEmbed ? (
+            <span
+              className="inline-flex min-h-[30px] items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-semibold"
+              style={{
+                backgroundColor: 'var(--accent-primary)',
+                borderColor: 'var(--accent-primary)',
+                color: '#070b0a',
+              }}
+            >
+              <span aria-hidden="true">{activeManifest.agent.avatarGlyph}</span>
+              <span>{activeManifest.name}</span>
+            </span>
+          ) : (
+            <nav aria-label="Worlds" className="flex flex-wrap items-center gap-1.5">
+              {manifests.map((m) => {
+                const active = m.id === activeManifest.id;
+                return (
+                  <button
+                    key={m.id}
+                    type="button"
+                    onClick={() => onSelectManifest(m.id)}
+                    aria-current={active ? 'page' : undefined}
+                    className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors"
+                    style={{
+                      backgroundColor: active ? 'var(--accent-primary)' : 'var(--bg-elevated)',
+                      borderColor: active ? 'var(--accent-primary)' : 'var(--border-subtle)',
+                      color: active ? '#070b0a' : 'var(--text-primary)',
+                    }}
+                  >
+                    <span aria-hidden="true">{m.agent.avatarGlyph}</span>
+                    <span>{m.name}</span>
+                  </button>
+                );
+              })}
+            </nav>
+          )}
         </div>
 
         {/* Room, Peers & Controls */}
@@ -240,20 +254,22 @@ export function AppShell({
           </div>
 
           {/* Skeleton X-Ray */}
-          <button
-            type="button"
-            onClick={onToggleXray}
-            aria-pressed={xrayEnabled}
-            className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors"
-            style={{
-              backgroundColor: xrayEnabled ? 'rgba(34, 211, 238, 0.16)' : 'var(--bg-elevated)',
-              borderColor: xrayEnabled ? '#22d3ee' : 'var(--border-subtle)',
-              color: xrayEnabled ? '#22d3ee' : 'var(--text-primary)',
-            }}
-          >
-            <ScanEye className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>X-Ray</span>
-          </button>
+          {!isEmbed && (
+            <button
+              type="button"
+              onClick={onToggleXray}
+              aria-pressed={xrayEnabled}
+              className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-medium transition-colors"
+              style={{
+                backgroundColor: xrayEnabled ? 'rgba(34, 211, 238, 0.16)' : 'var(--bg-elevated)',
+                borderColor: xrayEnabled ? '#22d3ee' : 'var(--border-subtle)',
+                color: xrayEnabled ? '#22d3ee' : 'var(--text-primary)',
+              }}
+            >
+              <ScanEye className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>X-Ray</span>
+            </button>
+          )}
 
           {/* 2P Split-Screen Sync */}
           {!isEmbed && (
@@ -273,35 +289,39 @@ export function AppShell({
           )}
 
           {/* Spawn 4th App */}
-          <button
-            type="button"
-            onClick={onOpenStudio}
-            className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-semibold transition-colors"
-            style={{
-              backgroundColor: 'color-mix(in srgb, var(--accent-secondary) 16%, var(--bg-elevated))',
-              borderColor: 'color-mix(in srgb, var(--accent-secondary) 45%, var(--border-subtle))',
-              color: 'var(--text-primary)',
-            }}
-          >
-            <Plus className="h-3.5 w-3.5" style={{ color: 'var(--accent-secondary)' }} aria-hidden="true" />
-            <span>Spawn App</span>
-          </button>
+          {!isEmbed && (
+            <button
+              type="button"
+              onClick={onOpenStudio}
+              className="inline-flex min-h-[34px] items-center gap-1.5 rounded-lg border px-2.5 py-1 text-xs font-semibold transition-colors"
+              style={{
+                backgroundColor: 'color-mix(in srgb, var(--accent-secondary) 16%, var(--bg-elevated))',
+                borderColor: 'color-mix(in srgb, var(--accent-secondary) 45%, var(--border-subtle))',
+                color: 'var(--text-primary)',
+              }}
+            >
+              <Plus className="h-3.5 w-3.5" style={{ color: 'var(--accent-secondary)' }} aria-hidden="true" />
+              <span>Spawn App</span>
+            </button>
+          )}
 
           {/* Settings */}
-          <button
-            type="button"
-            onClick={onOpenSettings}
-            aria-label="Settings"
-            title="Settings & API Key"
-            className="inline-flex min-h-[34px] min-w-[34px] items-center justify-center rounded-lg border px-2"
-            style={{
-              backgroundColor: 'var(--bg-elevated)',
-              borderColor: 'var(--border-subtle)',
-              color: 'var(--text-muted)',
-            }}
-          >
-            <Settings className="h-3.5 w-3.5" aria-hidden="true" />
-          </button>
+          {!isEmbed && (
+            <button
+              type="button"
+              onClick={onOpenSettings}
+              aria-label="Settings"
+              title="Settings & API Key"
+              className="inline-flex min-h-[34px] min-w-[34px] items-center justify-center rounded-lg border px-2"
+              style={{
+                backgroundColor: 'var(--bg-elevated)',
+                borderColor: 'var(--border-subtle)',
+                color: 'var(--text-muted)',
+              }}
+            >
+              <Settings className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          )}
 
           {/* Agent Drawer Toggle (visible on mobile/tablet or collapse) */}
           <button

@@ -111,7 +111,9 @@ export function SettingsModal({
         <div>
           <label htmlFor="settings-api-key" className="mb-1 flex items-center gap-1.5 text-xs font-medium">
             <KeyRound className="h-3.5 w-3.5" style={{ color: 'var(--accent-secondary)' }} aria-hidden="true" />
-            <span>Optional Session-Only API Key (Gemini `AIza...` or OpenAI `sk-...`)</span>
+            <span>
+              Optional Session-Only API Key (Gemini <code className="font-mono">AIza...</code> or OpenAI <code className="font-mono">sk-...</code>)
+            </span>
           </label>
           <div className="flex items-center gap-1.5">
             <input

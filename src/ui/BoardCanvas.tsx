@@ -5,6 +5,7 @@ import { EntityCard } from './EntityCard';
 interface BoardCanvasProps {
   manifest: AppManifest;
   state: RoomState;
+  isAgentThinking?: boolean;
   onOpenCreate: (laneId?: string) => void;
   onMoveEntity: (entityId: string, toLaneId: string) => void;
   onVoteEntity: (entityId: string, delta: 1 | -1) => void;
@@ -16,6 +17,7 @@ interface BoardCanvasProps {
 export function BoardCanvas({
   manifest,
   state,
+  isAgentThinking = false,
   onOpenCreate,
   onMoveEntity,
   onVoteEntity,
@@ -27,13 +29,17 @@ export function BoardCanvas({
   const meterPct = meter
     ? Math.max(0, Math.min(100, ((state.meterValue - meter.min) / (meter.max - meter.min)) * 100))
     : 0;
+  const laneGridClass =
+    manifest.lanes.length >= 4
+      ? 'grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-4'
+      : 'grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3';
 
   return (
-    <main className="min-w-0 flex-1 px-3 py-5 sm:px-6">
+    <main className="min-w-0 flex-1 px-3 py-4 sm:px-5">
       {/* World Hero Header */}
       <section
         data-xray-tag={`MANIFEST: ${manifest.id} · Theme & Meter`}
-        className="mb-5 rounded-2xl border p-4 sm:p-5"
+        className="mb-4 rounded-2xl border p-3.5 sm:p-4"
         style={{
           backgroundColor: 'var(--bg-surface)',
           borderColor: 'var(--border-subtle)',
@@ -101,7 +107,7 @@ export function BoardCanvas({
 
         {/* Manifest Meter */}
         {meter && (
-          <div className="mt-4 border-t pt-3.5" style={{ borderColor: 'var(--border-subtle)' }}>
+          <div className="mt-3 border-t pt-2.5" style={{ borderColor: 'var(--border-subtle)' }}>
             <div className="mb-1.5 flex items-center justify-between text-xs">
               <span className="font-medium" style={{ color: 'var(--text-muted)' }}>
                 {meter.label}
@@ -136,7 +142,7 @@ export function BoardCanvas({
       <section
         aria-label={`${manifest.name} Board Lanes`}
         data-xray-tag="CORE: reduceRoomState · Declarative Lanes"
-        className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-[repeat(auto-fit,minmax(260px,1fr))]"
+        className={laneGridClass}
       >
         {manifest.lanes.map((lane) => {
           const laneEntities = state.entities.filter((e) => e.laneId === lane.id);
@@ -219,6 +225,7 @@ export function BoardCanvas({
                       entity={entity}
                       fields={manifest.fields}
                       lanes={manifest.lanes}
+                      isAgentThinking={isAgentThinking}
                       onMove={onMoveEntity}
                       onVote={onVoteEntity}
                       onDelete={onDeleteEntity}

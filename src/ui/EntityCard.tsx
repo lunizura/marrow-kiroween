@@ -5,6 +5,7 @@ interface EntityCardProps {
   entity: MarrowEntity;
   fields: FieldSchema[];
   lanes: LaneDefinition[];
+  isAgentThinking?: boolean;
   onMove: (entityId: string, toLaneId: string) => void;
   onVote: (entityId: string, delta: 1 | -1) => void;
   onDelete: (entityId: string) => void;
@@ -24,6 +25,7 @@ export function EntityCard({
   entity,
   fields,
   lanes,
+  isAgentThinking = false,
   onMove,
   onVote,
   onDelete,
@@ -85,7 +87,11 @@ export function EntityCard({
         const val = entity.fields[f.key];
         if (!val) return null;
         return (
-          <p key={f.key} className="mb-2 text-xs leading-relaxed" style={{ color: 'var(--text-muted)' }}>
+          <p
+            key={f.key}
+            className="mb-2 text-xs leading-relaxed"
+            style={{ color: 'color-mix(in srgb, var(--text-primary) 76%, var(--text-muted))' }}
+          >
             {String(val)}
           </p>
         );
@@ -93,16 +99,16 @@ export function EntityCard({
 
       {/* Structured key/value metadata */}
       {metaFields.length > 0 && (
-        <dl className="mb-2.5 grid grid-cols-2 gap-x-2 gap-y-1 text-[11px]">
+        <dl className="mb-2.5 flex flex-wrap gap-x-3 gap-y-1 text-[11px]">
           {metaFields.map((f) => {
             const val = entity.fields[f.key];
             if (val === undefined || val === '') return null;
             return (
-              <div key={f.key} className="truncate">
+              <div key={f.key} className="min-w-0">
                 <dt className="inline font-medium" style={{ color: 'var(--text-muted)' }}>
                   {f.label}:{' '}
                 </dt>
-                <dd className="inline font-mono" style={{ color: 'var(--text-primary)' }}>
+                <dd className="inline break-words font-mono" style={{ color: 'var(--text-primary)' }}>
                   {String(val)}
                 </dd>
               </div>
@@ -169,11 +175,12 @@ export function EntityCard({
           </button>
         </div>
 
-        <div className="flex items-center gap-1.5">
+        <div className="flex min-w-0 flex-1 flex-wrap items-center justify-end gap-1.5">
           <button
             type="button"
+            disabled={isAgentThinking}
             onClick={() => onAskAgent(entity)}
-            className="inline-flex h-7 items-center gap-1 rounded border px-2 text-[11px] font-medium transition-colors"
+            className="inline-flex h-7 shrink-0 items-center gap-1 rounded border px-2 text-[11px] font-medium transition-colors disabled:opacity-50"
             style={{
               backgroundColor: 'color-mix(in srgb, var(--accent-primary) 14%, var(--bg-surface))',
               borderColor: 'color-mix(in srgb, var(--accent-primary) 38%, var(--border-subtle))',
@@ -187,7 +194,7 @@ export function EntityCard({
           <label htmlFor={`move-${entity.id}`} className="sr-only">
             Move {entity.title} to lane
           </label>
-          <div className="relative inline-flex items-center">
+          <div className="relative inline-flex min-w-0 items-center">
             <ArrowRight
               className="pointer-events-none absolute left-1.5 h-3 w-3"
               style={{ color: 'var(--text-muted)' }}
@@ -197,7 +204,7 @@ export function EntityCard({
               id={`move-${entity.id}`}
               value={entity.laneId}
               onChange={(e) => onMove(entity.id, e.target.value)}
-              className="h-7 max-w-[116px] cursor-pointer rounded border pl-5 pr-1.5 text-[11px]"
+              className="h-7 max-w-[144px] cursor-pointer rounded border pl-5 pr-1.5 text-[11px]"
               style={{
                 backgroundColor: 'var(--bg-surface)',
                 borderColor: 'var(--border-subtle)',

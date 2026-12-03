@@ -122,6 +122,7 @@ export default function App() {
         <BoardCanvas
           manifest={activeManifest}
           state={runtime.state}
+          isAgentThinking={runtime.isAgentThinking}
           onOpenCreate={(laneId) => {
             setCreateLaneId(laneId);
             setCreateOpen(true);
