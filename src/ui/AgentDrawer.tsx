@@ -96,7 +96,7 @@ export function AgentDrawer({
           </div>
 
           <span
-            className="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-mono text-[10px] font-semibold"
+            className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-semibold"
             style={{
               backgroundColor:
                 lastMode === 'live'
@@ -111,8 +111,8 @@ export function AgentDrawer({
           </span>
         </div>
 
-        <div className="mt-3 flex items-center justify-between gap-2 text-[11px]">
-          <span className="truncate font-mono" style={{ color: 'var(--text-muted)' }} title={manifest.agent.skillRef}>
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+          <span className="min-w-0 flex-1 break-all font-mono text-[10px] leading-tight" style={{ color: 'var(--text-muted)' }} title={manifest.agent.skillRef}>
             {manifest.agent.skillRef}
           </span>
           <button

@@ -93,6 +93,12 @@ dialog::backdrop {
   outline-offset: 3px;
 }
 
+.xray-active header[data-xray-tag]::before {
+  top: auto;
+  bottom: -10px;
+  left: 16px;
+}
+
 .xray-active [data-xray-tag]::before {
   content: attr(data-xray-tag);
   position: absolute;

@@ -173,7 +173,7 @@ export function BoardCanvas({
                       {laneEntities.length}
                     </span>
                   </div>
-                  <p className="mt-0.5 truncate text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                  <p className="mt-0.5 text-[11px] leading-snug" style={{ color: 'var(--text-muted)' }}>
                     {lane.subtitle}
                   </p>
                 </div>
@@ -198,7 +198,7 @@ export function BoardCanvas({
               <div className="flex flex-1 flex-col gap-2.5">
                 {laneEntities.length === 0 ? (
                   <div
-                    className="flex flex-1 flex-col items-center justify-center rounded-xl border border-dashed p-5 text-center"
+                    className="flex min-h-[168px] flex-col items-center justify-center rounded-xl border border-dashed p-5 text-center"
                     style={{ borderColor: 'var(--border-subtle)' }}
                   >
                     <p className="mb-2 text-xs" style={{ color: 'var(--text-muted)' }}>
