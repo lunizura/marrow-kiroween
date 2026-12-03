@@ -1,0 +1,26 @@
+{
+  "id": "marrow-crew",
+  "name": "Marrow Crew",
+  "version": "1.0.0",
+  "description": "Kiro Crew companion bundle for Marrow: scaffolds declarative 4th apps against the 445 LOC pure TypeScript kernel, moderates live rooms with durable memory, and schedules weekday digests.",
+  "schemaVersion": "1.0",
+  "agents": [
+    "agents/marrow-moderator.yaml"
+  ],
+  "skills": [
+    "skills/marrow-scaffold/SKILL.md",
+    "skills/marrow-moderator/SKILL.md"
+  ],
+  "cron": [
+    "cron/room-digest.yaml"
+  ],
+  "ui": {
+    "entry": "ui/src/index.jsx",
+    "package": "ui/package.json"
+  },
+  "permissions": {
+    "filesystem": "workspace-read-write",
+    "network": "optional-agent-proxy",
+    "secrets": []
+  }
+}

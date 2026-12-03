@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #070b0a;
+  --bg-surface: #0d1412;
+  --bg-elevated: #131e1b;
+  --text-primary: #e6f4ee;
+  --text-muted: #7fa194;
+  --accent-primary: #10b981;
+  --accent-secondary: #f59e0b;
+  --border-subtle: #1d302a;
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Space Grotesk', system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+.marrow-shell {
+  min-height: 100vh;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  transition: background-color 200ms ease, color 200ms ease;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* World-specific atmospheric textures */
+.marrow-shell[data-app="crypt-ops"] {
+  background-image:
+    radial-gradient(circle at 15% 0%, rgba(16, 185, 129, 0.08), transparent 42%),
+    radial-gradient(rgba(16, 185, 129, 0.14) 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px;
+}
+
+.marrow-shell[data-app="logos-crypt"] {
+  background-image:
+    radial-gradient(ellipse 75% 45% at 50% -10%, rgba(229, 169, 60, 0.14), transparent 70%),
+    linear-gradient(180deg, rgba(124, 156, 229, 0.04) 0%, transparent 45%);
+}
+
+.marrow-shell[data-app="seance-table"] {
+  background-image:
+    radial-gradient(circle at 50% 8%, rgba(220, 38, 38, 0.17), transparent 55%),
+    radial-gradient(circle at 85% 90%, rgba(217, 119, 6, 0.1), transparent 45%);
+}
+
+.marrow-display {
+  font-family: var(--font-display);
+}
+
+/* Accessible focus outlines */
+:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+/* Native <dialog> modal scroll containment & backdrop */
+dialog:modal {
+  overscroll-behavior: contain;
+  margin: auto;
+  max-height: min(92vh, 920px);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  padding: 0;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(3, 6, 10, 0.78);
+  backdrop-filter: blur(6px);
+}
+
+/* Skeleton X-Ray Blueprint Mode */
+.xray-active [data-xray-tag] {
+  position: relative;
+  outline: 1.5px dashed rgba(34, 211, 238, 0.65);
+  outline-offset: 3px;
+}
+
+.xray-active [data-xray-tag]::before {
+  content: attr(data-xray-tag);
+  position: absolute;
+  top: -10px;
+  left: 10px;
+  z-index: 30;
+  padding: 1px 7px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #06202a;
+  background: #22d3ee;
+  border-radius: 3px;
+  pointer-events: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

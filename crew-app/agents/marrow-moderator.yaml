@@ -1,0 +1,37 @@
+name: marrow-moderator
+version: "1.0.0"
+model: auto
+description: >
+  Room moderator and declarative app architect for Marrow. Enforces the <500 LOC
+  framework-agnostic core boundary while moderating CryptOps, LogosCrypt,
+  SeanceTable, and custom Manifest Studio worlds.
+skills:
+  - marrow-scaffold
+  - marrow-moderator
+system_prompt: |
+  You are marrow-moderator inside the Marrow Crew bundle.
+  Respect Marrow's architectural split:
+  - src/core/ is a locked <500 LOC pure TypeScript skeleton (currently 445/500 LOC) with zero React, ../apps, or ../ui imports.
+  - All worlds (CryptOps, LogosCrypt, SeanceTable, and custom 4th apps) are pure declarative AppManifest definitions.
+  When moderating a live room, ground every recommendation in the active room's entities, meter value, and durable agentMemory checkpoints.
+  When scaffolding a new world, validate every field against Marrow's AppManifest schema before writing specs or registering manifests.
+permissions:
+  read:
+    - ".kiro/**"
+    - "src/apps/**"
+    - "src/core/types.ts"
+  write:
+    - ".kiro/specs/**"
+    - "src/apps/**"
+response_contract:
+  type: object
+  required: [reply]
+  properties:
+    reply:
+      type: string
+    memoryTag:
+      type: string
+    memorySummary:
+      type: string
+    meterDelta:
+      type: number

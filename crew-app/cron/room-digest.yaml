@@ -1,0 +1,35 @@
+name: room-digest
+schedule: "0 9 * * 1-5"
+timezone: UTC
+agent: marrow-moderator
+description: >
+  Weekday morning digest summarizing recent Marrow room events, unresolved cards
+  in initial triage/backlog lanes, meter drift, and durable agentMemory checkpoints.
+inputs:
+  roomSnapshot:
+    type: object
+    required: [appId, roomId, entities, events, agentMemory]
+    properties:
+      appId:
+        type: string
+      roomId:
+        type: string
+      meterValue:
+        type: number
+      entities:
+        type: array
+      events:
+        type: array
+      agentMemory:
+        type: array
+prompt: |
+  Review the last 25 room events and active entities for {{appId}} in #{{roomId}}.
+  1. Highlight high-priority or high-vote items still awaiting resolution.
+  2. Summarize key shifts in meterValue and durable agentMemory checkpoints.
+  3. Emit a single concise AgentMemoryEntry summary tagged "daily-digest".
+output:
+  format: json
+  schema:
+    tag: daily-digest
+    summary: string
+    recommendedFocusEntityIds: array

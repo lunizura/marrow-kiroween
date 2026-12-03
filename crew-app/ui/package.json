@@ -1,0 +1,11 @@
+{
+  "name": "marrow-crew-ui",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Kiro Crew sidebar bridge UI for inspecting Marrow core budget, active worlds, and quick manifest scaffolding.",
+  "main": "src/index.jsx",
+  "peerDependencies": {
+    "react": "^19.0.0"
+  }
+}
