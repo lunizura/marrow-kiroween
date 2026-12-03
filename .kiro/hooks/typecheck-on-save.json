@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "TypeScript Strict Check on Save",
+  "description": "Runs strict TypeScript checking whenever source files in src/ are saved.",
+  "version": "1",
+  "when": {
+    "type": "PostFileSave",
+    "patterns": ["src/**/*.{ts,tsx}"]
+  },
+  "then": {
+    "type": "runCommand",
+    "command": "npm run typecheck"
+  }
+}

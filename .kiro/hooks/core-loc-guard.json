@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "Core LOC Budget & Boundary Guard",
+  "description": "Verifies src/core/*.ts stays at or under 500 LOC with zero React or upward imports after saving core files.",
+  "version": "1",
+  "when": {
+    "type": "PostFileSave",
+    "patterns": ["src/core/*.ts"]
+  },
+  "then": {
+    "type": "runCommand",
+    "command": "npm run check:core"
+  }
+}

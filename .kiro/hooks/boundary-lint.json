@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "name": "Boundary & Typecheck Gate on Stop",
+  "description": "Runs both core budget/boundary verification and strict TypeScript check when an agent turn completes.",
+  "version": "1",
+  "when": {
+    "type": "Stop"
+  },
+  "then": {
+    "type": "runCommand",
+    "command": "npm run check:core && npm run typecheck"
+  }
+}
