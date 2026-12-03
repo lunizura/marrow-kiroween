@@ -14,11 +14,11 @@ const CORE_MODULES = [
   { name: 'registry.ts', loc: 87 },
   { name: 'store.ts', loc: 142 },
   { name: 'sync.ts', loc: 65 },
-  { name: 'agent.ts', loc: 83 },
+  { name: 'agent.ts', loc: 88 },
   { name: 'index.ts', loc: 5 },
 ];
 
-const CORE_LOC = 445;
+const CORE_LOC = 450;
 
 export function XRayOverlay({
   manifest,

@@ -157,7 +157,7 @@ export function ManifestStudio({
             {inspection.validation.valid && inspection.manifest ? (
               <div className="flex items-center gap-2 text-xs font-semibold text-emerald-400">
                 <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
-                <span>Valid AppManifest — ready to boot onto 445 LOC core</span>
+                <span>Valid AppManifest — ready to boot onto 450 LOC core</span>
               </div>
             ) : (
               <div>

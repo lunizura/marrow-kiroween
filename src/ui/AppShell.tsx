@@ -99,7 +99,7 @@ export function AppShell({
                     color: 'var(--accent-primary)',
                   }}
                 >
-                  445 LOC
+                  450 LOC
                 </span>
               </div>
               <span className="hidden text-[10px] sm:block" style={{ color: 'var(--text-muted)' }}>

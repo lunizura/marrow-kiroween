@@ -15,7 +15,7 @@
   - Built `src/ui/AppShell.tsx`, `src/ui/BoardCanvas.tsx`, `src/ui/EntityCard.tsx`, `src/ui/CreateEntityModal.tsx`, `src/ui/AgentDrawer.tsx`, and `src/ui/SettingsModal.tsx`.
 
 - [x] 4. Build Skeleton X-Ray Mode in `src/ui/XRayOverlay.tsx`
-  - Displayed live core vs manifest LOC ratio (`445/500 LOC`), module map pills, blueprint CSS overlays (`.xray-active`), and reverse-chronological `MarrowEvent` stream.
+  - Displayed live core vs manifest LOC ratio (`450/500 LOC`), module map pills, blueprint CSS overlays (`.xray-active`), and reverse-chronological `MarrowEvent` stream.
 
 - [x] 5. Build 1-Click Split-Screen 2-Player Sync Tester in `src/ui/SplitDemoModal.tsx`
   - Mounted dual side-by-side same-origin iframes (`Peer-Alpha` and `Peer-Beta`) sharing the active `appId` and `#room=` BroadcastChannel session.

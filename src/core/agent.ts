@@ -34,11 +34,16 @@ export function synthesizeLocalReply(
   const ent = context.entity ?? state.entities[state.entities.length - 1];
   const laneId = context.toLaneId ?? ent?.laneId;
   const lane = manifest.lanes.find((l) => l.id === laneId)?.title ?? laneId ?? 'board';
+  const minM = manifest.meter?.min ?? 0;
+  const maxM = manifest.meter?.max ?? 100;
+  const effectiveMeter = typeof rule.meterDelta === 'number'
+    ? Math.min(maxM, Math.max(minM, state.meterValue + rule.meterDelta))
+    : state.meterValue;
   const vars: Record<string, string> = {
     title: ent?.title ?? manifest.entityNoun,
     lane,
     count: String(state.entities.length),
-    meter: manifest.meter ? `${state.meterValue}${manifest.meter.unit}` : String(state.meterValue),
+    meter: manifest.meter ? `${effectiveMeter}${manifest.meter.unit}` : String(effectiveMeter),
     prompt: context.prompt?.trim() || 'status check',
     memoryCount: String(state.agentMemory.length),
     lastMemory: state.agentMemory[state.agentMemory.length - 1]?.summary ?? 'No prior memory',

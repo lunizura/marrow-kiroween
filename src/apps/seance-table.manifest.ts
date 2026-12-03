@@ -50,7 +50,7 @@ export const seanceTableManifest: AppManifest = {
       fields: {
         evidenceType: 'Cipher Note',
         location: 'St. Jude Belfry',
-        details: 'Lists three dates when midnight bells rang twice, each matching missing brassweights.',
+        details: 'Lists three dates when midnight bells rang twice, each matching missing brass weights.',
         eerieLevel: 'Ominous',
       },
       author: 'Investigator Wren',

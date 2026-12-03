@@ -14,7 +14,7 @@ export function MarrowCrewWidget({ activeRoom = 'sanctum-01', onTriggerScaffold 
 
   const handlePreviewDigest = () => {
     setDigestNote(
-      `[daily-digest] Room #${activeRoom} (${active.name}) · Moderator: ${active.agent} · Core budget verified at 445/500 LOC.`
+      `[daily-digest] Room #${activeRoom} (${active.name}) · Moderator: ${active.agent} · Core budget verified at 450/500 LOC.`
     );
   };
 
@@ -41,7 +41,7 @@ export function MarrowCrewWidget({ activeRoom = 'sanctum-01', onTriggerScaffold 
             color: '#10b981',
           }}
         >
-          445 / 500 LOC Core
+          450 / 500 LOC Core
         </span>
       </div>
 

@@ -1,6 +1,6 @@
 ---
 name: marrow-scaffold
-description: Generate a valid declarative Marrow AppManifest JSON and matching .kiro spec directory without modifying the locked 445 LOC src/core/ skeleton.
+description: Generate a valid declarative Marrow AppManifest JSON and matching .kiro spec directory without modifying the locked 450 LOC src/core/ skeleton.
 triggers:
   - "spawn marrow app"
   - "scaffold 4th app"

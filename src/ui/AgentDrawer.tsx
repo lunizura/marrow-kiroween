@@ -65,7 +65,7 @@ export function AgentDrawer({
     <aside
       data-xray-tag="CORE: AgentRuntime · Durable Memory"
       aria-label={`${manifest.agent.name} Agent Panel`}
-      className={`${openOnMobile ? 'flex' : 'hidden'} w-full shrink-0 flex-col border-l lg:flex lg:w-[310px] xl:w-[330px]`}
+      className={`${openOnMobile ? 'flex' : 'hidden'} w-full shrink-0 flex-col border-l lg:sticky lg:top-[58px] lg:flex lg:h-[calc(100vh-58px)] lg:w-[310px] xl:w-[330px]`}
       style={{
         backgroundColor: 'var(--bg-surface)',
         borderColor: 'var(--border-subtle)',
@@ -111,9 +111,9 @@ export function AgentDrawer({
           </span>
         </div>
 
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px]">
-          <span className="min-w-0 flex-1 break-all font-mono text-[10px] leading-tight" style={{ color: 'var(--text-muted)' }} title={manifest.agent.skillRef}>
-            {manifest.agent.skillRef}
+        <div className="mt-2.5 flex items-center justify-between gap-2 text-[11px]">
+          <span className="min-w-0 truncate font-mono text-[10px]" style={{ color: 'var(--text-muted)' }} title={manifest.agent.skillRef}>
+            {manifest.agent.skillRef.replace(/^crew-app\/skills\//, 'skill: ')}
           </span>
           <button
             type="button"
@@ -167,8 +167,8 @@ export function AgentDrawer({
 
       {/* Tab Body */}
       {tab === 'stream' ? (
-        <div className="flex min-h-[320px] flex-1 flex-col">
-          <div className="flex-1 space-y-2.5 overflow-y-auto p-3.5" style={{ maxHeight: 'calc(100vh - 360px)' }}>
+        <div className="flex min-h-0 flex-1 flex-col">
+          <div className="min-h-0 flex-1 space-y-2.5 overflow-y-auto p-3.5">
             {state.agentMessages.length === 0 ? (
               <div className="rounded-xl border border-dashed p-4 text-xs leading-relaxed" style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-muted)' }}>
                 {manifest.agent.name} is observing <span className="font-mono" style={{ color: 'var(--text-primary)' }}>#{state.roomId}</span>. Create or move {articleFor(manifest.entityNoun.toLowerCase())}, or pick a prompt below.
@@ -260,7 +260,7 @@ export function AgentDrawer({
           </div>
         </div>
       ) : (
-        <div className="flex-1 space-y-2 overflow-y-auto p-3.5" style={{ maxHeight: 'calc(100vh - 230px)' }}>
+        <div className="min-h-0 flex-1 space-y-2 overflow-y-auto p-3.5">
           {state.agentMemory.length === 0 ? (
             <div className="rounded-xl border border-dashed p-4 text-xs" style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-muted)' }}>
               No durable room memory checkpoints yet. Agent turns persist automatically per app and `#room=`.

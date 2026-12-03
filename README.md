@@ -4,7 +4,7 @@
 
 **Marrow** is a **Kiroween 2026** entry built for **Skeleton Crew**, **Best Kiro Crew App**, and **Best Student Project**.
 
-Instead of rebuilding state management, undo/redo, persistence, real-time room sync, and AI memory for every collaborative app, Marrow proves that **one tightly constrained `445 / 500 LOC` pure TypeScript kernel (`src/core/`)**—with **zero React imports** and **zero app-specific branches**—can power radically different multi-user AI applications purely from declarative JSON/TS manifests (`src/apps/`).
+Instead of rebuilding state management, undo/redo, persistence, real-time room sync, and AI memory for every collaborative app, Marrow proves that **one tightly constrained `450 / 500 LOC` pure TypeScript kernel (`src/core/`)**—with **zero React imports** and **zero app-specific branches**—can power radically different multi-user AI applications purely from declarative JSON/TS manifests (`src/apps/`).
 
 ---
 
@@ -18,14 +18,14 @@ Instead of rebuilding state management, undo/redo, persistence, real-time room s
    - Candlelit Victorian dossier unraveling *"The Midnight Disappearance of Clockmaker Vane"* across `Clues Found`, `Prime Suspects`, and `Ritual Theories`, guided by **`The Medium`** using durable room memory.
 
 ### Judge Proof Surfaces
-- **Skeleton X-Ray Mode (`X-Ray`):** Overlays live architectural tags directly onto the running UI (`CORE: AppShell`, `MANIFEST: <id>`, `CORE: reduceRoomState`, `CORE: AgentRuntime`) and opens the **Skeleton X-Ray HUD** displaying the `445 / 500 LOC` core budget breakdown and live `MarrowEvent` stream.
+- **Skeleton X-Ray Mode (`X-Ray`):** Overlays live architectural tags directly onto the running UI (`CORE: AppShell`, `MANIFEST: <id>`, `CORE: reduceRoomState`, `CORE: AgentRuntime`) and opens the **Skeleton X-Ray HUD** displaying the `450 / 500 LOC` core budget breakdown and live `MarrowEvent` stream.
 - **Live 4th-App Manifest Studio (`+ Spawn App`):** Preloaded with `STUDY_SPRINT_PRESET` (**Study Sprint Lab**), validates edits live via `validateManifest()`, persists custom manifests to `localStorage`, and boots new interactive worlds onto the shared kernel with zero core edits.
 - **1-Click Split-Screen 2-Player Sync (`2P Sync`):** Opens two live side-by-side sessions (`Peer-Alpha` and `Peer-Beta`) sharing the same `#room=` channel so real-time `BroadcastChannel` replication and peer presence are verifiable in one click.
 - **Zero-Failure Dual-Mode AI (`/api/agent` + Local Brain):** Routes live inference via Gemini (`AIza...`) or OpenAI (`sk-...`) when configured via Vercel env vars or session-only `sessionStorage` settings, and seamlessly falls back to deterministic rule + memory synthesis offline or without keys.
 
 ---
 
-## Proof of Architecture (`445 / 500 LOC` Core)
+## Proof of Architecture (`450 / 500 LOC` Core)
 
 Enforced automatically on every check via `npm run check:core` ([scripts/check-core-budget.mjs](scripts/check-core-budget.mjs)):
 
@@ -35,9 +35,9 @@ Enforced automatically on every check via `npm run check:core` ([scripts/check-c
 | `src/core/registry.ts` | Structural manifest validator (`validateManifest`) & dynamic registry | 87 |
 | `src/core/store.ts` | Event-sourced reducer, 30-frame undo/redo, safe `localStorage` persistence | 142 |
 | `src/core/sync.ts` | `#room=` hash routing, `BroadcastChannel` transport, echo & ID deduplication | 65 |
-| `src/core/agent.ts` | Dual-mode `/api/agent` runner with `AbortController` timeout & local fallback | 83 |
+| `src/core/agent.ts` | Dual-mode `/api/agent` runner with `AbortController` timeout & local fallback | 88 |
 | `src/core/index.ts` | Public kernel barrel export | 5 |
-| **Total** | **Zero React imports · Zero upward imports · Zero app branches** | **445 / 500** |
+| **Total** | **Zero React imports · Zero upward imports · Zero app branches** | **450 / 500** |
 
 ---
 
