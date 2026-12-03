@@ -4,7 +4,17 @@
 
 **Marrow** is a **Kiroween 2026** entry built for **Skeleton Crew**, **Best Kiro Crew App**, and **Best Student Project**.
 
-Instead of rebuilding state management, undo/redo, persistence, real-time room sync, and AI memory for every collaborative app, Marrow proves that **one tightly constrained `450 / 500 LOC` pure TypeScript kernel (`src/core/`)**—with **zero React imports** and **zero app-specific branches**—can power radically different multi-user AI applications purely from declarative JSON/TS manifests (`src/apps/`).
+Instead of rebuilding state management, undo/redo, persistence, real-time room sync, and AI memory for every collaborative app, Marrow proves that **one tightly constrained `450 / 500 LOC` pure TypeScript kernel (`src/core/`)**—with **zero React imports** and **zero app-specific branches**—can power radically different multi-user AI applications from separate declarative app folders (`apps/crypt-ops/`, `apps/logos-crypt/`, `apps/seance-table/`).
+
+---
+
+## Separate App Folders (Skeleton Crew Structure)
+
+Each showcase application lives in its own isolated directory under `apps/` at the repository root while sharing the exact same `src/core/` kernel:
+
+- `apps/crypt-ops/` — **CryptOps** (DevOps & SRE Incident War Room)
+- `apps/logos-crypt/` — **LogosCrypt** (Student Socratic Debate Arena)
+- `apps/seance-table/` — **SeanceTable** (Halloween Co-op Mystery Board)
 
 ---
 

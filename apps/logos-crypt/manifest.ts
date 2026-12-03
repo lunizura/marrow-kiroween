@@ -1,4 +1,4 @@
-import type { AppManifest } from '../core';
+import type { AppManifest } from '../../src/core';
 
 export const logosCryptManifest: AppManifest = {
   id: 'logos-crypt',

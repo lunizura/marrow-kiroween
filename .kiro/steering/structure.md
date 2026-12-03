@@ -10,15 +10,20 @@ inclusion: always
 marrow-kiroween/
 ├── .kiro/                 # Spec-driven development artifacts (steering, specs, hooks, mcp)
 ├── api/                   # Vercel serverless endpoints (e.g. /api/agent)
+├── apps/                  # SEPARATE APP FOLDERS (Skeleton Crew rule)
+│   ├── crypt-ops/         # App 1: Incident War Room manifest & docs
+│   ├── logos-crypt/       # App 2: Socratic Debate Arena manifest & docs
+│   └── seance-table/      # App 3: Co-op Haunted Mystery manifest & docs
 ├── crew-app/              # Portable Kiro Crew bundle (app.json, agents, skills, cron, ui)
 ├── scripts/               # Verification tooling (check-core-budget.mjs)
 ├── src/
 │   ├── core/              # SKELETON: Framework-agnostic kernel (<500 LOC)
-│   ├── apps/              # FLESH: Declarative manifests for CryptOps, LogosCrypt, SeanceTable
+│   ├── apps/              # Registry wiring & manifest presets (imports ../../apps/*)
 │   ├── ui/                # SKIN: React 19 shell, manifest renderer, X-Ray, Split-Screen, Studio
 │   ├── App.tsx            # Root application mount
 │   ├── index.css          # Tailwind v4 entry
 │   └── main.tsx           # Vite browser entrypoint
+├── LICENSE                # MIT Open Source License
 └── tests/                 # Vitest suite (tests/**/*.test.ts)
 ```
 

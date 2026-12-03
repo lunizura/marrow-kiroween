@@ -1,7 +1,7 @@
 import { createManifestRegistry, type AppManifest } from '../core';
-import { cryptOpsManifest } from './crypt-ops.manifest';
-import { logosCryptManifest } from './logos-crypt.manifest';
-import { seanceTableManifest } from './seance-table.manifest';
+import { cryptOpsManifest } from '../../apps/crypt-ops/manifest';
+import { logosCryptManifest } from '../../apps/logos-crypt/manifest';
+import { seanceTableManifest } from '../../apps/seance-table/manifest';
 import { STUDY_SPRINT_PRESET, STUDY_SPRINT_PRESET_JSON } from './presets';
 
 export const BUILT_IN_MANIFESTS: AppManifest[] = [
