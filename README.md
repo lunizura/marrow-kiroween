@@ -1,5 +1,7 @@
 # Marrow — One Skeleton. Three Living Worlds.
 
+**Live Demo:** https://marrow-kiroween.vercel.app · **GitHub:** https://github.com/lunizura/marrow-kiroween
+
 **Marrow** is a **Kiroween 2026** entry built for **Skeleton Crew**, **Best Kiro Crew App**, and **Best Student Project**.
 
 Instead of rebuilding state management, undo/redo, persistence, real-time room sync, and AI memory for every collaborative app, Marrow proves that **one tightly constrained `445 / 500 LOC` pure TypeScript kernel (`src/core/`)**—with **zero React imports** and **zero app-specific branches**—can power radically different multi-user AI applications purely from declarative JSON/TS manifests (`src/apps/`).
